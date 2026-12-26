@@ -24,6 +24,10 @@ Our claims beyond the bound are all-order uniqueness and a quantitative separati
 1. **The gap.** Section 2 and Appendices A–C of the [article](paper.pdf) are self-contained with the programs in [checks](checks). The key issue near equality is that a four-cycle can coexist with other lengths. They must be at least 10,000. We classify the supports of the four-cycles, replace them by trees, and prove that enough edges survive for a high-girth bound. When the girth is at least five, we combine a weighted tree inequality with deletions and exact upper bounds on all unlisted lengths. The finite computation covers 2,748,465 prefixes for girths 7 to 67. These are possible beginnings of lists of lengths, so there is no cutoff on the graph order.
 2. **Uniqueness only.** Section 3 gives a shorter proof using Psykovsky's original certificate. We rotate a longest path to force seven cycle lengths, allowing coincidences. If they all divide a specific rounding denominator, their mass is at least $201/800$. Thus at the equality boundary the sum of rounded prices is strictly below the integer allowance. This restores the strictness required by the earlier certificate. The graph lemma and the resulting prefix estimates are [formalized in Lean](formal/Audit.lean). The transfer of the earlier argument is explained in the article. Its files are unnecessary for the proof of the gap.
 
+## Checking the proof of the uniform gap
+
+[A guide to Appendices A–C](VERIFICATION-GUIDE-jnef9s.md) spells out the weighted tree and deletion arguments and explains the numerical upper bounds. It also clarifies how to pair endpoints and where propagation needs a shared edge. Run `python3 -I -B three_cuts.py` to check seven sufficient conditions by finite covers, independently of the submitted programs. The full argument also uses the other steps in the paper. These further checks and the guide were prepared using OpenAI Codex.
+
 ## Reproduction
 
 Run these commands from the repository root. See [CHECKING.md](CHECKING.md) for dependencies, expected output, controls and scope.
