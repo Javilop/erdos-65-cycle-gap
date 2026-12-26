@@ -1,0 +1,17 @@
+cells wide: 3375 supports checked
+cells third: 3375 supports checked
+cells zero-one: 3375 supports checked
+cells next: 3375 supports checked
+cells one-third: 3375 supports checked
+cells one-two: 3375 supports checked
+cells recursive: 3375 supports checked
+all 63 rate tables checked
+315 complete tail entries agree
+controls passed
+g=7 nodes=4 splits=1 probes=14 depth=2 D=10,1,0,0 unresolved=0
+g=8 nodes=104 splits=14 probes=242 depth=4 D=168,19,13,0 unresolved=0
+g=9 nodes=37 splits=7 probes=104 depth=4 D=84,1,1,0 unresolved=0
+g=10 nodes=1408 splits=169 probes=3017 depth=6 D=1275,1197,40,0 unresolved=0
+g=11 nodes=103 splits=13 probes=230 depth=5 D=169,19,0,0 unresolved=0
+g=12 nodes=13397 splits=1331 probes=26030 depth=8 D=9997,8018,3809,36 unresolved=0
+PASS 7..12 nodes=15053 splits=1535 probes=29637

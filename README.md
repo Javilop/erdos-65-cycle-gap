@@ -28,6 +28,10 @@ Our claims beyond the bound are all-order uniqueness and a quantitative separati
 
 [A guide to Appendices A–C](VERIFICATION-GUIDE-jnef9s.md) spells out the weighted tree and deletion arguments and explains the numerical upper bounds. It also clarifies how to pair endpoints and where propagation needs a shared edge. Run `python3 -I -B three_cuts.py` to check seven sufficient conditions by finite covers, independently of the submitted programs. The full argument also uses the other steps in the paper. These further checks and the guide were prepared using OpenAI Codex.
 
+## Second implementation of the arithmetic in Appendices A–C
+
+Run `bash second/run.sh` to check the uniform-gap argument with a [separate implementation](second/README.md) by OpenAI Codex agents working for the submitter. The middle-girth search covers 2,576,295 prefixes in a different partition. The [other girths](second/OUTER.md) use 71 cases with exact rank optimization. The programs depend on the graph lemmas of the paper. They do not use the first verifier or its tables. The computations are outside Lean.
+
 ## Reproduction
 
 Run these commands from the repository root. See [CHECKING.md](CHECKING.md) for dependencies, expected output, controls and scope.

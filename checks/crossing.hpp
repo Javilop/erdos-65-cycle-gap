@@ -2,6 +2,7 @@ struct Cross {
     int K, t, a;
     vector<bool> has;
     bool possible(const SI &S, int L) {
+        require(!S.empty() && t > 0 && S.front() > 2 * t);
         if (L + K - 1 >= a)
             return true;
         vector<pair<int, int>> ears;

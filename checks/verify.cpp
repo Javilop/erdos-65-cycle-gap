@@ -197,6 +197,7 @@ struct Data {
 // A necessary endpoint configuration in a minimal density obstruction.
 // Return true only if the configuration is impossible.
 bool endpoint_test(const SI &S, int k, int t) {
+    require(k > 0 && k <= int(S.size()) && t > 0 && S[0] > 2 * t);
     int g = S[0], M = S[k - 1];
     if (M < 3 * g - 6 * t)
         return true;

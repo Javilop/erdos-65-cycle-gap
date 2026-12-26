@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 65(ii) \quad / \quad GRAPH THEORY}
 \fancyhead[R]{\footnotesize\sffamily\color{ink}The reciprocal sum of cycle lengths}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez \quad 24 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez \quad Revised 26 December 2026}
 \fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{tikz}
@@ -27,7 +27,7 @@
 {\LARGE\bfseries\color{ink} An isolated minimum for the reciprocal sum\\[4pt]
 of cycle lengths at \(2n-4\) edges\par}
 \medskip
-{\large Javi Lopez}\qquad{\small 24 December 2026}
+{\large Javi Lopez}\qquad{\small 24 December 2026, revised 26 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -189,12 +189,14 @@ The cited argument thus excludes \(H\) on the equality boundary as well. This gi
 
 The repository contains the article and all inputs for the independent proof. Run \texttt{bash checks/check.sh} to regenerate the rational tables, verify 43 supporting density bounds, run the positive and negative controls and enumerate the spectra. The C++ program uses integer arithmetic. The same calculation with address and undefined-behaviour checks enabled gave identical output. The archive also includes the finite divisor calculation. No executable from the earlier work is needed for the gap.
 
+A second implementation checks the arithmetic in Section~2 and Appendices A--C from the same graph lemmas. Run \texttt{bash second/run.sh}. Its different subdivision for girths 7 through 67 visits \(2\,576\,295\) prefixes. For the other girths it checks 71 cases, comparing two exact optimisations at each finite rank that requires one. The guide \texttt{second/README.md} describes the inputs and controls. Both computations run outside Lean.
+
 From \texttt{formal/}, the command \texttt{bash ci/check.sh} with the pinned dependencies builds the Lean modules, checks 51 axiom reports including seven restated targets, tests 32 alterations of these statements and replays the imported proofs from a fresh kernel. The scope includes the graph construction of the seven lengths, the four-length bound, the divisor lemma, the prefix inequalities, the incidence estimate given its counting hypotheses and the cost of a second length in the presence of 4. The reduction to the class supports, the weighted tree method and the large enumeration are outside Lean.
 
 For the comparison in Section~\ref{sec:short}, we separately ran all six Python checks of the Psykovsky supplement. The tree traversal covered 116 roots and \(1\,497\,204\) nodes. The density checker accepted \(379\,349\) requests with the same digest as the tree checker. These runs reproduce the supplied finite certificate. They do not check the mathematical reduction to it.
 
 \paragraph{Authorship.}
-Javi Lopez directed the project. OpenAI Codex (GPT-6) developed and wrote the arguments, formal proofs, programs and text. An earlier exploratory note prepared with Claude motivated the minimal-core reduction and the separate treatment of small girths. Claude also assisted in checking the proof and code. No independent human review is claimed.
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed and wrote the arguments, formal proofs, programs and text. An earlier exploratory note prepared with Claude motivated the minimal-core reduction and the separate treatment of small girths. Claude also assisted in checking the proof and code. A separate Codex agent implemented the second middle-girth search from the mathematical specifications without consulting the earlier code. The coordinating agent checked the remaining girths. No independent human review is claimed.
 
 
 \appendix
@@ -225,7 +227,7 @@ Start a rooted tree at a vertex of degree at least three. Process discovered ver
 
 For every tree vertex \(v\), count marks of a fixed type \(l\) with source \(x\) in its subtree, including \(v\), and \(d(x)-d(v)\le m_l-1\). For the ordinary bound the target is outside the subtree, since otherwise the distance is at most \(2m_l-1<l-1\). Thus every marked path goes through the parent edge at \(v\), and each counted edge occurs only once.
 
-Here is the counting principle used throughout. Suppose a family of distinct marked edges all have tree paths going through a common cut edge. Describe one endpoint on each side by the path from the cut to that endpoint. For two marks let \(s\) be the number of common tree edges in their tree paths. The two fundamental cycles give a simple cycle of length \(2l-2s\). The source-to-source and target-to-target paths are disjoint, and the two marked edges join them. One side may have length zero. Thus
+Here is the counting principle used throughout. Suppose a family of distinct marked edges all have tree paths going through a common cut edge. Describe one endpoint on each side by the path from the cut to that endpoint. For two marks let \(s\) be the number of common tree edges in their tree paths. The two fundamental cycles give a simple cycle of length \(2l-2s\). On each side of the cut join the two endpoints on that side by their tree path. These paths are disjoint, and the two marked edges join them regardless of orientation. One side may have length zero. Thus
 \[
   s\in \mathcal D_l=\{l-q/2:q\in S,\ q<2l,\ q\text{ even}\}.
 \]
@@ -352,11 +354,21 @@ Repeatedly rotate at a chord from the current first vertex, avoiding the chord t
 \[
  x_0,a_0,x_1,a_1,\ldots,a_{h-1},x_h
 \]
-is a non-backtracking walk. It is simple, since any repetition would give a cycle of weight at most \(2ht<g\). In the first \(h\) rotations each removed predecessor edge is an edge of the original path. An edge introduced by a previous rotation has both ends already visited. Each chosen chord is outside the original path. Indeed, at \(x_i\) for \(i>0\), its original path edges consist of the first edge of the current path and the forbidden reverse chord. The other end of the original path stays fixed.
+is a non-backtracking walk. It is simple, since any repetition would give a cycle of weight at most \(2ht<g\). In the first \(h\) rotations each removed predecessor edge is an edge of the original path. An edge introduced by a previous rotation has both ends already visited. At \(x_i\) for \(i>0\), the first edge of the current path is original, since simplicity precludes \(x_i\) from being an end of any earlier inserted chord. The other original path edge there is the forbidden reverse chord. At \(x_0\) there is only one original path edge. Thus each chosen chord is outside the original path. For \(i<h\) it cannot be an earlier insertion or the spare chord described below. After step zero the latter would force \(a_i=x_0\). The other end of the path stays fixed.
 
-Give each original path vertex its weighted distance from \(x_0\) as coordinate. All visited vertices have coordinate less than \(M\). To see this inductively, the suffix beyond the furthest pivot is unchanged. For a pivot further along that suffix, its current path distance is its original coordinate plus the change in total path weight, which is nonnegative by the choice of \(W\). Its fundamental cycle has weight at most \(M\). Its predecessor is also in the covered prefix. The same coordinate bound applies to the pivot of one further available chord at \(x_h\), without making a simplicity claim for the extra rotation.
+Give each original path vertex its weighted distance from \(x_0\) as coordinate. Write \(P_i,W_i\) for the path and its weight before rotation \(i\). From the furthest pivot so far the original suffix is unchanged, and the vertices preceding it are exactly those of smaller original coordinate. Initially take the boundary to be \(x_0\). Rotating a prefix preserves this invariant, moving the boundary forward only for a pivot further along the suffix. If \(a_i\) lies on the unchanged suffix and the chord of weight \(u\) closes a cycle of weight \(l\), then
+\[
+  \operatorname{coord}(a_i)
+   =\operatorname{dist}_{P_i}(x_i,a_i)-(W_i-W)
+   \le l-u\le M-1,
+\]
+since \(W_i\ge W\). Otherwise \(a_i\) is already below the previous boundary. The predecessor \(x_{i+1}\) lies before the new boundary and is joined to \(a_i\) by an original edge. This bounds all visited coordinates by \(M-1\). The pivot of one further available chord at \(x_h\) satisfies the same bound, without any simplicity claim for the extra rotation.
 
-Order \(x_0,\ldots,x_h\) by increasing coordinate. Two consecutive entries \(x_i,x_j\) have coordinate distance at least \(g-2t|i-j|\). The intervening walk segment is a simple path containing a non-original chord. Together with the original path interval it contains a cycle. The sum of \(|i-j|\) along any such ordering is at most \(h(h+1)/2\). Indeed, across the cut separating indices below \(r\) from the others, the sequence starts on the lower side and crosses at most \(\min(2r-1,2(h-r+1))\) times. Sum this over \(1\le r\le h\). It follows that
+Order \(x_0,\ldots,x_h\) by increasing coordinate, starting with \(x_0\) at coordinate zero. Two consecutive entries \(x_i,x_j\) have coordinate distance at least \(g-2t|i-j|\). The intervening walk segment is a simple path containing a non-original chord. Together with the original path interval it contains a cycle. The sum of \(|i-j|\) along any such ordering is at most \(h(h+1)/2\). Indeed, across the cut separating indices below \(r\) from the others, the sequence starts on the lower side and crosses at most \(\min(2r-1,2(h-r+1))\) times. Summing the latter bounds over \(1\le r\le h\) gives
+\[
+ \lceil h/2\rceil^2+\lfloor h/2\rfloor(\lfloor h/2\rfloor+1)=h(h+1)/2.
+\]
+Every individual lower bound is positive since \(2th<g\). Summing the consecutive coordinate distances and using the upper bound \(M-1\) gives
 \[
  M\ge h\bigl(g-t(h+1)\bigr)+1. \tag{6}
 \]
@@ -364,14 +376,14 @@ Order \(x_0,\ldots,x_h\) by increasing coordinate. Two consecutive entries \(x_i
 The exact bounded search in \texttt{rotation.hpp} tests further necessary conditions. It is useful when (6) alone is insufficient.
 
 \begin{enumerate}
-\item Represent the original path by unit coordinates \(0,\ldots,M\). If \(W>M\), the suffix outside these coordinates is never needed. If \(W<M\), pad by a dummy tail. In the latter case the dummy tail cannot belong to any simple path between actual chord endpoints in the recorded graph. The algorithm may admit extra choices on this tail.
+\item Represent the original path by unit coordinates \(0,\ldots,M\). Truncate at \(M\) if \(W>M\), or pad by a dummy tail if \(W<M\). Every recorded chord, including the spare, has both ends at coordinates below \(M\) and at most \(W\). The discarded or added tail beyond \(\min(W,M)\) is pendant in the corresponding recorded graph. No simple path between actual chord endpoints can use it. The algorithm may admit extra choices on a dummy tail.
 \item The current ordered path is a list of positions, with dummy symbols in the interiors of inserted chords. For each fundamental weight \(l\in S\) and chord weight \(u\le t\), its pivot is at current distance \(l-u\). It must be an original coordinate and must differ from the forbidden reverse pivot. Enumerate simple paths to it through the original interval and all previously recorded chords. Each path weight plus \(u\) must be in \(S\). The table of legal weights for this check belongs to the current recursion frame.
 \item For each of the first \(h\) rotations take a predecessor edge of weight \(v\in[1,t]\). Its ends are new in the displayed walk, the interval consists of original positions, and the coordinate difference is \(v\). Reverse the segment up to the predecessor, insert the new chord, and keep the suffix from the pivot. The list cannot drop below its initial length because the actual path weight cannot drop below \(W\).
 \item In the first rotation also record a second chord from \(x_0\). Enumerate its fundamental weight \(B>l\) with \(B-l+2u\in S\), its weight \(y\in[1,t]\) and its coordinate \(B-y\). This additional chord is called \texttt{spare} in the code. No rotation in the simple walk can use it, as \(x_0\) would recur. It can participate in the simple paths tested in step 2.
 \item At \(x_h\) only the existence of another chord is tested. This chord could itself be the spare chord when \(x_h\) is its second endpoint, in which case the search immediately retains this possibility. Otherwise the extra chord is distinct from the original path edges, the forbidden chord and all previously recorded chords.
 
 \end{enumerate}
-Every genuine configuration survives at least one branch. Hitting the search cap also retains a possibility, so only a completely excluded search can certify (4).
+Every genuine configuration survives at least one branch. After testing (6), the implementation skips the search if \(M\ge500\) or \(h\le1\). Skipping the search or reaching the limit of \(8\,000\) nodes leaves the case possible. Only a complete exclusion can certify (4).
 
 \subsection{A bridge check for the supporting alphabets}
 
@@ -383,13 +395,13 @@ Let \(Q\) be the union of the original path through the furthest of these positi
 
 An internal path position other than the distinguished ones can be a branching vertex only if it has an edge outside \(Q\). That edge leads to a bridge of \(Q\), either a single chord or a component of the graph outside \(Q\) together with its incident edges to \(Q\). By 2-connectivity the bridge has at least two distinct terminals in \(Q\), necessarily among the actual branching positions. For a pair \(i,j\) of candidate terminals enumerate all possible lengths \(q>0\) of an external \(i,j\)-path. Every simple \(i,j\)-path of weight \(D\) in \(Q\) must satisfy \(D+q\in S\). It suffices to try \(q\) obtained from the largest such \(D\) and the letters of \(S\).
 
-A bridge with three or more terminals contains a tripod joining any chosen three, with three positive arm lengths. Its three pairwise route lengths thus have even sum and satisfy the strict triangle inequalities. These are tested on the allowed lengths just computed.
+A bridge with three or more terminals contains a tripod joining any chosen three, with three positive arm lengths. Choose one edge from each of the three terminals into the connected interior of the bridge. Take a minimal subtree of the interior joining their other ends, which need not be distinct. Adding the three chosen edges makes the terminals leaves and gives the required tripod. Its three pairwise route lengths thus have even sum and satisfy the strict triangle inequalities. These are tested on the allowed lengths just computed.
 
 For a bridge with precisely two terminals, the weight \(q\) of its longest terminal path satisfies
 \[
   q\le t\qquad\text{or}\qquad q\ge g+\lceil g/2\rceil-2t. \tag{7}
 \]
-Here is a proof. Write \(b_0=\lceil g/2\rceil\) and suppose \(q<g+b_0-2t\). Induct on \(q\). On a longest terminal path each internal branch position has an incident detour, either a chord or a subbridge of the path. Such a subbridge attaches at two or more positions, since a single attachment would give a cut vertex. Any two attachments have distance at least \(b_0\) along the path. Indeed a detour between them is no longer than the interval it replaces, by maximality, and together they form a cycle.
+Prove this more generally for a connected subgraph \(X\) of \(J\) with two distinct terminals, a terminal path, and all edges of \(J\) incident with its interior vertices included in \(X\). We use the girth bound, 2-connectivity of \(J\) and the absence of \(t\) consecutive degree-two vertices from Section B.2. Write \(b_0=\lceil g/2\rceil\) and suppose \(q<g+b_0-2t\). Induct on \(q\). On a longest terminal path each internal branch position has an incident detour, either a chord or a subbridge of the path. Such a subbridge attaches at two or more positions, since a single attachment would give a cut vertex. Any two attachments have distance at least \(b_0\) along the path. Indeed a detour between them is no longer than the interval it replaces, by maximality, and together they form a cycle.
 
 If there are at least three attachments, each lies either at position at most \(q-2b_0\), in \([b_0,q-b_0]\), or at position at least \(2b_0\). With two attachments, one of them internal, the maximum detour length is smaller than \(q\). Induction gives length at most \(t\), so their distance is at least \(g-t\). This also holds for a single chord. The induction applies because all neighbours of the interior of this two-terminal subbridge lie within it or at its two terminal positions. Therefore every internal branch position lies in
 \[
@@ -397,19 +409,19 @@ If there are at least three attachments, each lies either at position at most \(
 \]
 If \(q<g-t\) there is no internal branching and \(q\le t\). Otherwise the distance from \(q-(g-t)\) to \(b_0\) exceeds \(t\), forcing \(t\) consecutive degree-two vertices. This proves (7), including the base case.
 
-Repeatedly remove any nondistinguished position without a possible partner by these tests. No actual branching position can be removed. Consecutive remaining positions cannot be more than \(t\) apart. Finally if \(M<B+g-2t\) there is no third chord at \(x\) by strict growth of fundamental weights. For a degree-three vertex of the suppressed graph with incident weights summing to \(w\), removing that vertex and the interiors of its incident chains removes \(w-2\) vertices and \(w\) edges. Minimality of a counterexample to (4) forces \(w>(1+1/t)(w-2)\), or \(w\le 2t+1\). Use the nearest possible next position to lower bound the third weight. The corresponding test at \(x'\) uses \(C\) and the nearest position to its left.
+Repeatedly remove any nondistinguished position without a possible partner by these tests. No actual branching position can be removed. Consecutive remaining positions cannot be more than \(t\) apart. Recall that \(xb\) and \(x'c\) are the second chords in Section B.2 for the original and rotated paths respectively. A chord from \(x'\) to an original position in \([0,p-v)\) would come before \(x'a\) on the rotated path and would give a fundamental weight below \(A\). A third chord at \(x\) would have weight of its fundamental cycle at least \(B+g-2t\), by the two-chord cycle bound of Section B.2. Hence \(M<B+g-2t\) forces suppressed degree exactly three at \(x\). The analogous threshold at \(x'\) is \(C+g-2t\). For a degree-three vertex of the suppressed graph with incident weights summing to \(w\), removing that vertex and the interiors of its incident chains removes \(w-2\) vertices and \(w\) edges. Minimality of a counterexample to (4) forces \(w>(1+1/t)(w-2)\), or \(w\le 2t+1\). Use the nearest possible next position to lower bound the third weight. The corresponding test at \(x'\) uses \(C\) and the nearest position to its left.
 
 \subsection{A filter before applying separation}
 
 The density tests need a gap. We can sometimes prove that a suitable gap would exist in a minimal obstruction to the edge deletion itself.
 
-Suppose a graph fails the desired deletion bound and let \(J\) be an edge-minimal failing subgraph. Every edge is on a selected cycle. On any simple cycle \(C\), every run of \(t\) consecutive vertices contains a vertex where a selected cycle uses one of the two incident \(C\)-edges and an edge outside \(C\). Call this a switch. Indeed, if the \(t\) internal vertices of a segment of \(t+1\) edges have no switch, any selected cycle meeting the segment contains the entire segment. Delete one edge to hit all such cycles. In the graph with all \(t+1\) edges removed use minimality for the rest. The total cost is at most \(1+(e(J)-t-1)/(t+1)\), a contradiction.
+Suppose a graph fails the desired deletion bound and let \(J\) be an edge-minimal failing subgraph. Every edge is on a selected cycle. On any simple cycle \(C\), every run of \(t\) consecutive vertices contains a vertex where a selected cycle uses one of the two incident \(C\)-edges and an edge outside \(C\). Call this a switch. Indeed, if the \(t\) internal vertices of a segment of \(t+1\) edges have no switch, any selected cycle using an edge of the segment contains the entire segment. Delete one edge to hit all such cycles. In the graph with all \(t+1\) edges removed use minimality for the rest. The total cost is at most \(1+(e(J)-t-1)/(t+1)\), a contradiction.
 
 At a switch follow the selected cycle outside \(C\) until its next meeting with \(C\). This gives an ear of length \(p\le K-1\) joining distinct positions at circular distance \(d\le L/2\), where \(L=|C|\). Thus
 \[
  x=p+d,\quad y=p+L-d
 \]
-are cycle lengths. The file \texttt{crossing.hpp} tests a candidate length \(L\) only if all such lengths must be known, namely \(L+K-1<a\) for the lower bound \(a\) on the unknown tail. It enumerates ear parameters from pairs \(x,y\), excluding \(p=d=1\). Let \(p_0\) be the least raw candidate ear length. If \(p+d>K\), the rest of the selected cycle cannot follow just the circle. It must include another ear and at least one circle edge, so \(p+p_0<K\). Also \(L\) cannot be the shortest cycle in \(J\) in this case. If it were, the return path has length at least \(d\), since any shorter route between the two positions, together with the short circle arc, would contain a cycle of length less than \(L\).
+are cycle lengths. The file \texttt{crossing.hpp} tests a candidate length \(L\) only if all such lengths must be known, namely \(L+K-1<a\) for the lower bound \(a\) on the unknown tail. It enumerates ear parameters from pairs \(x,y\), excluding \(p=d=1\). Let \(p_0\) be the least raw candidate ear length. If \(p+d>K\), the rest of the selected cycle cannot follow just the circle. It must include another ear and at least one circle edge. This second ear has distinct ends, length \(1\le p'\le K-p-1\) and circular separation \(d'\ge1\). Both closures have length below \(L+K-1<a\), so their lengths are known. Simplicity rules out \(p'=d'=1\). Thus the second ear is a raw candidate, \(p'\ge p_0\), and \(K\ge p+p'+1>p+p_0\). Also \(L\) cannot be the shortest cycle in \(J\) in this case. If it were, the return path has length at least \(d\), since any shorter route between the two positions, together with the short circle arc, would contain a cycle of length less than \(L\).
 
 Take a switch ear with minimum \(d\) and put its ends at \(0,d\). If \(d\le t\), retain this possibility. Otherwise every \(t\) consecutive positions strictly inside the arc must contain a switch \(r\). Its ear of length \(q\) joins \(r\) to a position \(y=r+e\) or \(y=L+r-e\) with \(d\le e\le L/2\). These satisfy \(0<r<d<y<L\).
 
@@ -454,17 +466,19 @@ where \(c_*=1\) for the ordinary bound and \(c_*=3/2\) if the improved depth is 
 
 \subsection{Girth four, five, six, or at least 68}
 
-The script \texttt{small\_large.py} uses the ordinary bound, with just the extension to \(m_6=3\) when the only even length below 12 is 6. Costs of unknown letters are rounded down in units of \(10^{-12}\), the available integer budget being \(\lfloor10^{12}b\rfloor\). For each rank the code enumerates how many predecessors are even and how many odd, and uses the cheapest available predecessors of each parity. Each summand is rounded upward in units of \(10^{-12}\). The gap \(B_D(\lambda)\) and (8) are rational. Each successful test certifies a score strictly below the gap.
+The script \texttt{small\_large.py} uses the ordinary bound, with just the extension to \(m_6=3\) when the only even length below 12 is 6. Here the prefix contains 6 but neither 8 nor 10, and the unknown tail starts above 12. Thus \(k_6=1\), and the last paragraph of Section A.3 gives \(c_6=1\). Costs of unknown letters are rounded down in units of \(10^{-12}\), the available integer budget being \(\lfloor10^{12}b\rfloor\). For each rank the code enumerates how many predecessors are even and how many odd, and uses the cheapest available predecessors of each parity. Each summand is rounded upward in units of \(10^{-12}\). The gap \(B_D(\lambda)\) and (8) are rational. Each successful test certifies a score strictly below the gap.
+
+For fixed \(D\) the program tries a finite list of rates and uses the smallest certified ratio among them. It suffices that one choice works. The finite range ends just before the chosen limit and the infinite estimate (8) begins at \(L_0=\max(a,\text{limit})\). The table \texttt{checks/branches.tsv} gives \(D,\lambda,a,b,L_0\) and an upper bound on the ratio for every call. It also compares the two partitions of the case space. The 174 calls below cover 180 rows, since the seven pairs for \(D=15\) share a single bound. The second program checks those seven separately and groups longer tails together, giving 71 calls. See \texttt{second/OUTER.md} for the grouping and the distinct infinite estimate it uses.
 
 Write \(\epsilon=1/10000\) and use the exact budget \(1/4+\epsilon\) before paying for known lengths. The file \texttt{cutoffs.py} checks the breakpoints below by exact fractions. The proof uses each bound only after the indicated deletions.
 
 \begin{itemize}
 \item After replacing the classes of 4-cycles, use \(D=4\), girth at least 10000 and budget \(\epsilon\). The original order is at least 10000 by the two-chord argument.
-\item For girth at least 68 in the original graph apply (1) with \(D=1,\ \lambda=194/100\) and no known letters.
+\item For girth at least 68 in the original graph apply (1) with \(D=1,\ \lambda=194/100\) and no known letters. This choice certifies a ratio at most \(0.972040\). The computation supplies the cutoff 68. No optimality of the cutoff is required.
 \item For girth 5 the next length is at least 20. Test the single prefix \((5)\) with this lower cutoff, including equality.
 \item For girth 6 the second length \(l\) is at least 12. It exists by the endpoint argument in the deletion tests. If \(l=12\), the budget for all remaining lengths is at most \(\epsilon\). At least one such length exists by the four-length bound, hence \(n\ge10000\). Remove the 6-cycles and then the 12-cycles by the separated singleton test with \(t=2,5\) successively. The gaps hold because \(12>10\) and \(10000>22\). At least \(2(2/3)(5/6)(n-2)=(10/9)(n-2)\) edges remain. Apply the estimate for \(D=9\), girth at least 10000, budget \(\epsilon\).
-\item If \(l\ge27\), test the single prefix \((6)\) directly. For \(13\le l\le26\) test \((6,l)\) except for the following cases.
-\item For \(l=20,22,26\) split according to the third length \(q\), trying all possibilities below 64 and the remaining range together. Seven pairs are treated below.
+\item If \(l\ge27\), test the single prefix \((6)\) directly. For \(13\le l\le26\) test \((6,l)\) except for the following cases. After paying for \((6,l)\) the direct test starts the unknown tail at \(\max(l+1,\lceil1/b\rceil)\).
+\item For \(l=20,22,26\) split according to the third length \(q\), starting at \(30,27,27\), respectively. These lower bounds are \(\max(l+1,\lceil1/b\rceil)\). Test each value through 63 except for the seven pairs treated below, then all values from 64 together.
 \item For \(l=14,16\), remove the 6-cycles using the separated singleton bound with \(t=2\). Remove the \(l\)-cycles using \(t=l/2-1\). The remaining girth is at least 84 or 48, respectively, since the budgets left are \(1/84+\epsilon\) and \(1/48+\epsilon\). These cutoffs justify the two gaps. The remaining edge bound gives \(D=7\) or 6 respectively. For the latter split according to whether the next length is below 101, using \(\lambda=104/100\) when it is 48.
 \item For \((l,q)\) equal to \((20,30),(20,32),(20,34),(20,36),(20,38),(22,28),(22,30)\), remove the 6-cycles as before, then remove the cycles in \(\{l,q\}\) together using \(t=4\). Indeed \(l>4t\). The harmonic budget is at most \(1/30-1/38+\epsilon=2/285+\epsilon\), so any further length is at least 141. This justifies the gap after \(q\). At least \(2(2/3)(4/5)(n-2)=(16/15)(n-2)\) edges remain, giving \(D=15\).
 
@@ -473,7 +487,7 @@ For the order checks in these deletions, Appendix B.2 gives at least four distin
 
 \subsection{Girth 7 through 67}
 
-Start the branch for girth \(g\) with prefix \((g)\). The original graph has at least \(1+3+6+12=22\) vertices by growing to depth three from one vertex. This meets the order condition in all the following tests.
+Section~2 excludes girth three. Section C.3 covers girths four to six and every girth from 68 onwards. This leaves 7 through 67, which also keeps the budget index \(z\) below the table limit of 250. Start the branch for girth \(g\) with prefix \((g)\). The original graph has at least \(1+3+6+12=22\) vertices by growing to depth three from one vertex. This meets the order condition in all the following tests.
 
 \begin{itemize}
 \item Test (1) directly with \(D=1\).
