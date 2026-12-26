@@ -45,3 +45,26 @@ jobs:
           name: lean-logs
           path: formal/logs/*.txt
           if-no-files-found: warn
+
+  second:
+    name: Second computation of the gap for all girths
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - name: Recompute both ranges and compare the resulting transcripts
+        env:
+          CXX: clang++
+        run: |
+          set -euo pipefail
+          sha256sum --check second/INPUTS.sha256
+          python3 --version
+          "$CXX" --version
+          bash second/run.sh | tee "$RUNNER_TEMP/second.txt"
+          sed -n '1,/^PASS outer /p' "$RUNNER_TEMP/second.txt" | diff -u second/outer.txt -
+          sed -n '/^controls passed$/,$p' "$RUNNER_TEMP/second.txt" | diff -u second/all.txt -
