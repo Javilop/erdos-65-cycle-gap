@@ -336,7 +336,7 @@ The distances from \(a\) to \(b,c\) along the old path are \(R=B-A+u-y\) and \(R
 \[
  \Delta=u+v+y+z+|R-R'|\in S. \tag{5}
 \]
-This is a simple cycle also when \(b=c\). If \(R\ge R'\), then \(g\le\Delta=2u+2z+B-C\), giving \(B\ge C+g-4t\ge 3g-6t\). Otherwise the same bound holds for \(C\). The function \emph{endpoint\_test} rules out a density counterexample when this size bound or the full set of necessary equations is impossible.
+This is a simple cycle also when \(b=c\). Replace the two edges \(x'a,ax\), of total weight \(u+v\), by the original subpath from \(x'\) back to \(x\), of weight \(A-u-v\). This subpath is disjoint from the segment between \(b\) and \(c\), so we obtain a second simple cycle, of weight \(\Delta+A-2(u+v)\in S\), even when \(b=c\). If \(R\ge R'\), then \(g\le\Delta=2u+2z+B-C\), giving \(B\ge C+g-4t\ge 3g-6t\). Otherwise the same bound holds for \(C\). The function \emph{endpoint\_test} rules out a density counterexample when this size bound or the full set of necessary equations is impossible.
 
 Three useful consequences follow.
 
