@@ -32,6 +32,12 @@ Our claims beyond the bound are all-order uniqueness and a quantitative separati
 
 Run `bash second/run.sh` to check the uniform-gap argument with a [separate implementation](second/README.md) by OpenAI Codex agents working for the submitter. The middle-girth search covers 2,576,295 prefixes in a different partition. The [other girths](second/OUTER.md) use 71 cases with exact rank optimization. The programs depend on the graph lemmas of the paper. They do not use the first verifier or its tables. The computations are outside Lean.
 
+## Deletion certificates for girths 7 to 67
+
+For a standalone check, download [the deletion trace](replay/deletions.txt.xz) and [the Python checker](replay/check.py) into the same directory and run `python3 -IB check.py` there. The checker verifies the deletion witnesses and the subdivision of all 61 trees without running either search. The [replay guide](replay/README.md) maps each test to Appendix B and works through examples.
+
+For an end-to-end check of the middle range, run `bash replay/run.sh` from the repository root. This also runs negative controls and evaluates all 2,576,295 score requests using the unchanged arithmetic from Appendix C.4 in `second/`. Both the trace and the new checker were prepared by OpenAI Codex agents for the submitting team. They rely on the graph lemmas in the article. The certificate concerns the case with smaller side two.
+
 ## Reproduction
 
 Run these commands from the repository root. See [CHECKING.md](CHECKING.md) for dependencies, expected output, controls and scope.

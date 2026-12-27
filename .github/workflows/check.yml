@@ -68,3 +68,19 @@ jobs:
           bash second/run.sh | tee "$RUNNER_TEMP/second.txt"
           sed -n '1,/^PASS outer /p' "$RUNNER_TEMP/second.txt" | diff -u second/outer.txt -
           sed -n '/^controls passed$/,$p' "$RUNNER_TEMP/second.txt" | diff -u second/all.txt -
+
+  replay:
+    name: Replay all 61 deletion trees and their C.4 scores
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - name: Check deletion witnesses, negative controls and exact scores
+        env:
+          CXX: clang++
+        run: bash replay/run.sh
